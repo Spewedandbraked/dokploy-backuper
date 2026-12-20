@@ -1,0 +1,30 @@
+# Rust build output
+/target/
+
+# Local runtime config with real API key / URLs (copy from example.config.toml)
+config.toml
+*.toml.tmp
+
+# Runtime state (sync timestamps, pinned files) written next to config.toml
+state.json
+
+# Mirrored backups (any `backups` directory, e.g. dev/backups or storage.root)
+backups/
+
+# Backup payloads if they ever land in the repo tree
+*.sql.gz
+*.sql
+*.dump
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Local env files
+.env
+.env.*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp

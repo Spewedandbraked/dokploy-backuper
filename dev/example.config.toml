@@ -1,0 +1,51 @@
+# Example config for dokploy-backuper (no secrets).
+# Copy next to this file and fill in real values:
+#   copy dev\example.config.toml dev\config.toml
+# `config.toml` is git-ignored; never commit real keys or domains you care about.
+
+[server]
+# Dokploy base URL (no trailing slash needed)
+base_url = "https://dokploy.example.com"
+# Dokploy API key sent as `x-api-key`. Never commit a real key.
+# Can also be supplied via env: DOKPLOY_BACKUPER_API_KEY
+api_key = ""
+# Set to true only if Dokploy uses a self-signed/untrusted TLS cert.
+insecure_tls = false
+
+[storage]
+# Local mirror root for downloaded backups.
+# Prefer an absolute path (e.g. `D:\backups` on Windows or `/srv/backups` on Linux);
+# relative paths resolve against the process working directory.
+root = "./backups"
+
+[scheduler]
+# How often the scheduler checks for due sources (seconds).
+tick_seconds = 30
+# How often to re-discover sources/backup configs from Dokploy (minutes).
+rediscover_minutes = 30
+
+[defaults.schedule]
+# 5-field cron (UTC) for sources without an override.
+cron = "0 3 * * *"
+
+[defaults.retention]
+# A file is kept if ANY rule keeps it (union), plus pinned files and min_keep.
+# keep_latest  = always keep this many newest files
+# keep_daily   = newest file of each of the last N calendar days
+# keep_weekly  = newest file of each of the last N weeks (Mon-Sun)
+# keep_monthly = newest file of each of the last N months
+# min_keep     = never leave fewer than this many files (at least 1)
+keep_latest = 3
+keep_daily = 7
+keep_weekly = 4
+keep_monthly = 6
+min_keep = 1
+
+# Per-source overrides, keyed by the source key printed by `--discover`.
+# They look like `db|<destId>|<folder>|<backupId>` or `vol|<destId>|<folder>|<volumeBackupId>`, e.g.:
+# [apps.'db|dest123|my-app-postgres/prod/db_backups/|backup456']
+# schedule = "0 4 * * *"
+# enabled = true
+# [apps.'db|dest123|my-app-postgres/prod/db_backups/|backup456'.retention]
+# keep_daily = 14
+[apps]
